@@ -1,0 +1,17 @@
+<% content_for :title, "Login" %>
+
+<h1>Log in</h1>
+
+<%= form_with url: sessions_path do |form| %>
+  <p>
+    <%= form.label :username %><br>
+    <%= form.text_field :username, required: true %>
+  </p>
+
+  <p>
+    <%= form.label :password %><br>
+    <%= form.password_field :password, required: true %>
+  </p>
+
+  <p><%= form.submit "Log in" %></p>
+<% end %>

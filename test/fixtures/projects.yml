@@ -1,0 +1,9 @@
+alpha:
+  name: Alpha
+  description: Core application project
+  owner: alice
+
+beta:
+  name: Beta
+  description: Secondary project
+  owner: bob

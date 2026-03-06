@@ -1,0 +1,28 @@
+<% content_for :title, "New project" %>
+
+<h1>Create project</h1>
+
+<%= form_with model: @project do |form| %>
+  <% if @project.errors.any? %>
+    <section>
+      <h2><%= pluralize(@project.errors.count, "error") %> prevented project creation:</h2>
+      <ul>
+        <% @project.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <p>
+    <%= form.label :name %><br>
+    <%= form.text_field :name, required: true %>
+  </p>
+
+  <p>
+    <%= form.label :description %><br>
+    <%= form.text_area :description, rows: 4 %>
+  </p>
+
+  <p><%= form.submit "Create project" %></p>
+<% end %>

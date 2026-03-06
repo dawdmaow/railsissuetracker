@@ -1,0 +1,43 @@
+<% content_for :title, "#{@project.name} Issues" %>
+
+<h1><%= @project.name %> Issues</h1>
+
+<p>
+  <%= link_to "Project", project_path(@project) %> |
+  <%= link_to "New issue", new_project_issue_path(@project) %>
+</p>
+
+<%= form_with url: project_issues_path(@project), method: :get, local: true do |form| %>
+  <%= form.label :status, "Filter by status" %>
+  <%= form.select :status, [["All", ""]] + Issue.statuses.keys.map { |value| [value.humanize, value] }, selected: @status_filter %>
+  <%= form.submit "Apply" %>
+<% end %>
+
+<% if @issues.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Assignee</th>
+        <th>Due date</th>
+        <th>Labels</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @issues.each do |issue| %>
+        <tr>
+          <td><%= link_to issue.title, project_issue_path(@project, issue) %></td>
+          <td><%= issue.status.humanize %></td>
+          <td><%= issue.priority.humanize %></td>
+          <td><%= issue.assignee&.username || "-" %></td>
+          <td><%= issue.due_date&.to_fs(:long) || "-" %></td>
+          <td><%= issue.labels.map(&:name).join(", ").presence || "-" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No issues yet.</p>
+<% end %>

@@ -1,0 +1,40 @@
+<% content_for :title, @issue.title %>
+
+<h1><%= @issue.title %></h1>
+
+<p>
+  <strong>Status:</strong>
+  <%= @issue.status.humanize %>
+</p>
+
+<p>
+  <strong>Priority:</strong>
+  <%= @issue.priority.humanize %>
+</p>
+
+<p>
+  <strong>Assignee:</strong>
+  <%= @issue.assignee&.full_name || "-" %>
+</p>
+
+<p>
+  <strong>Due date:</strong>
+  <%= @issue.due_date&.to_fs(:long) || "-" %>
+</p>
+
+<p>
+  <strong>Labels:</strong>
+  <%= @issue.labels.pluck(:name).presence&.join(", ") || "-" %>
+</p>
+
+<p>
+  <strong>Description:</strong><br>
+  <%= simple_format(@issue.description.presence || "No description provided.") %>
+</p>
+
+<p>
+  <%= link_to "Edit", edit_project_issue_path(@project, @issue) %> |
+  <%= link_to "Back", project_issues_path(@project) %>
+</p>
+
+<%= button_to "Delete", project_issue_path(@project, @issue), method: :delete, data: { turbo_confirm: "Delete this issue?" } %>

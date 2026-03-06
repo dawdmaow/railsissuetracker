@@ -1,0 +1,19 @@
+login_bug:
+  project: alpha
+  creator: alice
+  assignee: bob
+  title: Broken login form
+  description: Login submit does nothing on Safari.
+  status: open
+  priority: high
+  due_date: 2026-03-20
+
+release_notes:
+  project: beta
+  creator: bob
+  assignee: bob
+  title: Prepare release notes
+  description: Draft notes for the next patch release.
+  status: in_progress
+  priority: medium
+  due_date: 2026-03-25

@@ -1,0 +1,7 @@
+login_bug_label:
+  issue: login_bug
+  label: bug
+
+login_backend_label:
+  issue: login_bug
+  label: backend

@@ -1,0 +1,10 @@
+<% content_for :title, "Edit issue" %>
+
+<h1>Edit issue</h1>
+
+<%= render "form", issue: @issue, project: @project, members: @project_members, labels: @project_labels %>
+
+<p>
+  <%= link_to "Show", project_issue_path(@project, @issue) %> |
+  <%= link_to "Back", project_issues_path(@project) %>
+</p>

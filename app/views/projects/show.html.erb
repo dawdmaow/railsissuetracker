@@ -1,0 +1,65 @@
+<% content_for :title, @project.name %>
+
+<h1><%= @project.name %></h1>
+<p><%= @project.description.presence || "No description provided." %></p>
+
+<p>
+  <%= link_to "Open issues", project_issues_path(@project) %> |
+  <%= link_to "Create issue", new_project_issue_path(@project) %>
+</p>
+
+<% if @can_manage_project %>
+  <p>
+    <%= button_to "Delete project", project_path(@project), method: :delete, data: { turbo_confirm: "Delete this project and all its issues?" } %>
+  </p>
+<% end %>
+
+<h2>Members</h2>
+<ul>
+  <% @memberships.each do |membership| %>
+    <li>
+      <%= membership.user.username %> (<%= membership.role %>)
+      <% if @can_manage_project && !membership.owner? %>
+        <%= button_to "Remove", project_membership_path(@project, membership), method: :delete %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+<% if @can_manage_project %>
+  <h3>Add member</h3>
+  <%= form_with model: [@project, @new_membership], url: project_memberships_path(@project) do |form| %>
+    <p>
+      <%= form.label :username, "Username" %><br>
+      <%= form.text_field :username, required: true %>
+    </p>
+    <p><%= form.submit "Add member" %></p>
+  <% end %>
+<% end %>
+
+<h2>Labels</h2>
+<ul>
+  <% @labels.each do |label| %>
+    <li>
+      <span><%= label.name %> (<%= label.color %>)</span>
+      <% if @can_manage_project %>
+        <%= button_to "Delete", project_label_path(@project, label), method: :delete %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+<% if @can_manage_project %>
+  <h3>Create label</h3>
+  <%= form_with model: [@project, @new_label], url: project_labels_path(@project) do |form| %>
+    <p>
+      <%= form.label :name %><br>
+      <%= form.text_field :name, required: true %>
+    </p>
+    <p>
+      <%= form.label :color, "Hex color (#RRGGBB)" %><br>
+      <%= form.text_field :color, value: "#6b7280", required: true %>
+    </p>
+    <p><%= form.submit "Create label" %></p>
+  <% end %>
+<% end %>

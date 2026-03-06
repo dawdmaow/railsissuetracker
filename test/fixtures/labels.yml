@@ -1,0 +1,14 @@
+bug:
+  project: alpha
+  name: bug
+  color: "#ef4444"
+
+backend:
+  project: alpha
+  name: backend
+  color: "#3b82f6"
+
+docs:
+  project: beta
+  name: docs
+  color: "#22c55e"

@@ -9,6 +9,18 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  root "projects#index"
+
+  get "signup", to: "users#new"
+  resources :users, only: [:create]
+
+  get "login", to: "sessions#new"
+  resources :sessions, only: [:create]
+  delete "logout", to: "sessions#destroy"
+
+  resources :projects, only: %i[index show new create destroy] do
+    resources :memberships, only: %i[create destroy]
+    resources :labels, only: %i[create destroy]
+    resources :issues
+  end
 end

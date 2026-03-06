@@ -1,0 +1,15 @@
+<% content_for :title, "Projects" %>
+
+<h1>Your projects</h1>
+
+<p><%= link_to "New project", new_project_path %></p>
+
+<% if @projects.any? %>
+  <ul>
+    <% @projects.each do |project| %>
+      <li><%= link_to project.name, project_path(project) %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>You are not a member of any projects yet.</p>
+<% end %>

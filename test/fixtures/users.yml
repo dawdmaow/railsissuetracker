@@ -1,0 +1,17 @@
+alice:
+  username: alice
+  full_name: Alice Doe
+  email: alice@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+bob:
+  username: bob
+  full_name: Bob Smith
+  email: bob@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+carol:
+  username: carol
+  full_name: Carol Jones
+  email: carol@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>

@@ -24,6 +24,28 @@
   </head>
 
   <body>
+    <header>
+      <% if logged_in? %>
+        <p>
+          Signed in as <strong><%= current_user.username %></strong>
+          · <%= link_to "Projects", projects_path %>
+          · <%= button_to "Logout", logout_path, method: :delete %>
+        </p>
+      <% else %>
+        <p>
+          <%= link_to "Login", login_path %> ·
+          <%= link_to "Sign up", signup_path %>
+        </p>
+      <% end %>
+    </header>
+
+    <% if notice.present? %>
+      <p><%= notice %></p>
+    <% end %>
+    <% if alert.present? %>
+      <p><%= alert %></p>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>
