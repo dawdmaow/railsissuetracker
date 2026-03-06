@@ -1,15 +1,28 @@
 <% content_for :title, "Projects" %>
 
-<h1>Your projects</h1>
+<section class="space-y-5">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-slate-900">Your projects</h1>
+      <p class="mt-1 text-sm text-slate-600">Manage your active workspaces and issue backlogs.</p>
+    </div>
+    <%= link_to "New project", new_project_path, class: "btn-primary" %>
+  </div>
 
-<p><%= link_to "New project", new_project_path %></p>
-
-<% if @projects.any? %>
-  <ul>
-    <% @projects.each do |project| %>
-      <li><%= link_to project.name, project_path(project) %></li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>You are not a member of any projects yet.</p>
-<% end %>
+  <% if @projects.any? %>
+    <ul class="space-y-3">
+      <% @projects.each do |project| %>
+        <li>
+          <%= link_to project_path(project), class: "surface-card block no-underline transition hover:border-slate-300 hover:shadow" do %>
+            <p class="text-base font-medium text-slate-900"><%= project.name %></p>
+            <p class="mt-1 text-sm text-slate-600"><%= project.description.presence || "No description provided." %></p>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="surface-card">
+      <p class="text-sm text-slate-600">You are not a member of any projects yet.</p>
+    </div>
+  <% end %>
+</section>

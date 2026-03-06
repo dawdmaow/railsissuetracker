@@ -1,8 +1,8 @@
-<%= form_with model: [project, issue] do |form| %>
+<%= form_with model: [project, issue], class: "surface-card space-y-4" do |form| %>
   <% if issue.errors.any? %>
-    <section>
-      <h2><%= pluralize(issue.errors.count, "error") %> prevented this issue from saving:</h2>
-      <ul>
+    <section class="error-box">
+      <h2 class="font-semibold"><%= pluralize(issue.errors.count, "error") %> prevented this issue from saving:</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
         <% issue.errors.full_messages.each do |message| %>
           <li><%= message %></li>
         <% end %>
@@ -10,42 +10,55 @@
     </section>
   <% end %>
 
-  <p>
-    <%= form.label :title %><br>
-    <%= form.text_field :title, required: true %>
-  </p>
+  <div>
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, required: true, class: "form-input" %>
+  </div>
 
-  <p>
-    <%= form.label :description %><br>
-    <%= form.text_area :description, rows: 6 %>
-  </p>
+  <div>
+    <%= form.label :description, class: "form-label" %>
+    <%= form.text_area :description, rows: 6, class: "form-input" %>
+  </div>
 
-  <p>
-    <%= form.label :status %><br>
-    <%= form.select :status, Issue.statuses.keys.map { |value| [value.humanize, value] } %>
-  </p>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :status, class: "form-label" %>
+      <%= form.select :status, Issue.statuses.keys.map { |value| [value.humanize, value] }, {}, class: "form-input" %>
+    </div>
 
-  <p>
-    <%= form.label :priority %><br>
-    <%= form.select :priority, Issue.priorities.keys.map { |value| [value.humanize, value] } %>
-  </p>
+    <div>
+      <%= form.label :priority, class: "form-label" %>
+      <%= form.select :priority, Issue.priorities.keys.map { |value| [value.humanize, value] }, {}, class: "form-input" %>
+    </div>
+  </div>
 
-  <p>
-    <%= form.label :assignee_id, "Assignee" %><br>
-    <%= form.select :assignee_id, [["Unassigned", nil]] + members.map { |member| ["#{member.full_name} (@#{member.username})", member.id] } %>
-  </p>
+  <div>
+    <%= form.label :assignee_id, "Assignee", class: "form-label" %>
+    <%= form.select :assignee_id, [["Unassigned", nil]] + members.map { |member| ["#{member.full_name} (@#{member.username})", member.id] }, {}, class: "form-input" %>
+  </div>
 
-  <p>
-    <%= form.label :due_date %><br>
-    <%= form.date_field :due_date %>
-  </p>
+  <div>
+    <%= form.label :due_date, class: "form-label" %>
+    <%= form.date_field :due_date, class: "form-input" %>
+  </div>
 
-  <p>
-    <%= form.label :label_ids, "Labels" %><br>
-    <%= form.collection_check_boxes :label_ids, labels, :id, :name %>
-  </p>
+  <div>
+    <p class="form-label">Labels</p>
+    <% if labels.any? %>
+      <div class="grid gap-2 sm:grid-cols-2">
+        <%= form.collection_check_boxes :label_ids, labels, :id, :name do |checkbox| %>
+          <label class="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+            <%= checkbox.check_box class: "h-4 w-4 rounded border-slate-300 text-slate-700 focus:ring-slate-300" %>
+            <%= checkbox.text %>
+          </label>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-sm text-slate-500">No labels available yet.</p>
+    <% end %>
+  </div>
 
-  <p>
-    <%= form.submit %>
-  </p>
+  <div class="pt-2">
+    <%= form.submit class: "btn-primary" %>
+  </div>
 <% end %>

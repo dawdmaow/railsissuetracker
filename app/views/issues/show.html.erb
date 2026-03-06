@@ -1,40 +1,44 @@
 <% content_for :title, @issue.title %>
 
-<h1><%= @issue.title %></h1>
+<section class="mx-auto w-full max-w-3xl space-y-4">
+  <div class="surface-card space-y-5">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <h1 class="text-2xl font-semibold text-slate-900"><%= @issue.title %></h1>
+      <div class="flex gap-2">
+        <%= link_to "Edit", edit_project_issue_path(@project, @issue), class: "btn-primary" %>
+        <%= link_to "Back", project_issues_path(@project), class: "btn-secondary" %>
+      </div>
+    </div>
 
-<p>
-  <strong>Status:</strong>
-  <%= @issue.status.humanize %>
-</p>
+    <dl class="grid gap-4 text-sm sm:grid-cols-2">
+      <div>
+        <dt class="font-medium text-slate-600">Status</dt>
+        <dd class="mt-1 text-slate-900"><%= @issue.status.humanize %></dd>
+      </div>
+      <div>
+        <dt class="font-medium text-slate-600">Priority</dt>
+        <dd class="mt-1 text-slate-900"><%= @issue.priority.humanize %></dd>
+      </div>
+      <div>
+        <dt class="font-medium text-slate-600">Assignee</dt>
+        <dd class="mt-1 text-slate-900"><%= @issue.assignee&.full_name || "-" %></dd>
+      </div>
+      <div>
+        <dt class="font-medium text-slate-600">Due date</dt>
+        <dd class="mt-1 text-slate-900"><%= @issue.due_date&.to_fs(:long) || "-" %></dd>
+      </div>
+      <div class="sm:col-span-2">
+        <dt class="font-medium text-slate-600">Labels</dt>
+        <dd class="mt-1 text-slate-900"><%= @issue.labels.pluck(:name).presence&.join(", ") || "-" %></dd>
+      </div>
+      <div class="sm:col-span-2">
+        <dt class="font-medium text-slate-600">Description</dt>
+        <dd class="mt-1 text-slate-700"><%= simple_format(@issue.description.presence || "No description provided.") %></dd>
+      </div>
+    </dl>
 
-<p>
-  <strong>Priority:</strong>
-  <%= @issue.priority.humanize %>
-</p>
-
-<p>
-  <strong>Assignee:</strong>
-  <%= @issue.assignee&.full_name || "-" %>
-</p>
-
-<p>
-  <strong>Due date:</strong>
-  <%= @issue.due_date&.to_fs(:long) || "-" %>
-</p>
-
-<p>
-  <strong>Labels:</strong>
-  <%= @issue.labels.pluck(:name).presence&.join(", ") || "-" %>
-</p>
-
-<p>
-  <strong>Description:</strong><br>
-  <%= simple_format(@issue.description.presence || "No description provided.") %>
-</p>
-
-<p>
-  <%= link_to "Edit", edit_project_issue_path(@project, @issue) %> |
-  <%= link_to "Back", project_issues_path(@project) %>
-</p>
-
-<%= button_to "Delete", project_issue_path(@project, @issue), method: :delete, data: { turbo_confirm: "Delete this issue?" } %>
+    <div class="border-t border-slate-200 pt-4">
+      <%= button_to "Delete", project_issue_path(@project, @issue), method: :delete, data: { turbo_confirm: "Delete this issue?" }, class: "btn-danger", form: { class: "inline-block" } %>
+    </div>
+  </div>
+</section>

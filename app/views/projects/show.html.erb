@@ -1,65 +1,87 @@
 <% content_for :title, @project.name %>
 
-<h1><%= @project.name %></h1>
-<p><%= @project.description.presence || "No description provided." %></p>
+<section class="space-y-6">
+  <div class="surface-card space-y-4">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold text-slate-900"><%= @project.name %></h1>
+        <p class="mt-2 text-sm text-slate-600"><%= @project.description.presence || "No description provided." %></p>
+      </div>
 
-<p>
-  <%= link_to "Open issues", project_issues_path(@project) %> |
-  <%= link_to "Create issue", new_project_issue_path(@project) %>
-</p>
-
-<% if @can_manage_project %>
-  <p>
-    <%= button_to "Delete project", project_path(@project), method: :delete, data: { turbo_confirm: "Delete this project and all its issues?" } %>
-  </p>
-<% end %>
-
-<h2>Members</h2>
-<ul>
-  <% @memberships.each do |membership| %>
-    <li>
-      <%= membership.user.username %> (<%= membership.role %>)
-      <% if @can_manage_project && !membership.owner? %>
-        <%= button_to "Remove", project_membership_path(@project, membership), method: :delete %>
-      <% end %>
-    </li>
-  <% end %>
-</ul>
-
-<% if @can_manage_project %>
-  <h3>Add member</h3>
-  <%= form_with model: [@project, @new_membership], url: project_memberships_path(@project) do |form| %>
-    <p>
-      <%= form.label :username, "Username" %><br>
-      <%= form.text_field :username, required: true %>
-    </p>
-    <p><%= form.submit "Add member" %></p>
-  <% end %>
-<% end %>
-
-<h2>Labels</h2>
-<ul>
-  <% @labels.each do |label| %>
-    <li>
-      <span><%= label.name %> (<%= label.color %>)</span>
       <% if @can_manage_project %>
-        <%= button_to "Delete", project_label_path(@project, label), method: :delete %>
+        <%= button_to "Delete project", project_path(@project), method: :delete, data: { turbo_confirm: "Delete this project and all its issues?" }, class: "btn-danger", form: { class: "inline-block" } %>
       <% end %>
-    </li>
-  <% end %>
-</ul>
+    </div>
 
-<% if @can_manage_project %>
-  <h3>Create label</h3>
-  <%= form_with model: [@project, @new_label], url: project_labels_path(@project) do |form| %>
-    <p>
-      <%= form.label :name %><br>
-      <%= form.text_field :name, required: true %>
-    </p>
-    <p>
-      <%= form.label :color, "Hex color (#RRGGBB)" %><br>
-      <%= form.text_field :color, value: "#6b7280", required: true %>
-    </p>
-    <p><%= form.submit "Create label" %></p>
-  <% end %>
-<% end %>
+    <div class="flex flex-wrap gap-2">
+      <%= link_to "Open issues", project_issues_path(@project), class: "btn-secondary" %>
+      <%= link_to "Create issue", new_project_issue_path(@project), class: "btn-primary" %>
+    </div>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <section class="surface-card space-y-4">
+      <h2 class="section-title">Members</h2>
+      <ul class="space-y-2">
+        <% @memberships.each do |membership| %>
+          <li class="flex items-center justify-between gap-3 rounded-md border border-slate-200 px-3 py-2">
+            <p class="text-sm text-slate-700">
+              <span class="font-medium text-slate-900"><%= membership.user.username %></span>
+              <span class="text-slate-500">(<%= membership.role %>)</span>
+            </p>
+            <% if @can_manage_project && !membership.owner? %>
+              <%= button_to "Remove", project_membership_path(@project, membership), method: :delete, class: "btn-danger", form: { class: "inline-block" } %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+
+      <% if @can_manage_project %>
+        <div class="border-t border-slate-200 pt-4">
+          <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-600">Add member</h3>
+          <%= form_with model: [@project, @new_membership], url: project_memberships_path(@project), class: "space-y-3" do |form| %>
+            <div>
+              <%= form.label :username, "Username", class: "form-label" %>
+              <%= form.text_field :username, required: true, class: "form-input" %>
+            </div>
+            <%= form.submit "Add member", class: "btn-secondary" %>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+
+    <section class="surface-card space-y-4">
+      <h2 class="section-title">Labels</h2>
+      <ul class="space-y-2">
+        <% @labels.each do |label| %>
+          <li class="flex items-center justify-between gap-3 rounded-md border border-slate-200 px-3 py-2">
+            <p class="text-sm text-slate-700">
+              <span class="font-medium text-slate-900"><%= label.name %></span>
+              <span class="text-slate-500">(<%= label.color %>)</span>
+            </p>
+            <% if @can_manage_project %>
+              <%= button_to "Delete", project_label_path(@project, label), method: :delete, class: "btn-danger", form: { class: "inline-block" } %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+
+      <% if @can_manage_project %>
+        <div class="border-t border-slate-200 pt-4">
+          <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-600">Create label</h3>
+          <%= form_with model: [@project, @new_label], url: project_labels_path(@project), class: "space-y-3" do |form| %>
+            <div>
+              <%= form.label :name, class: "form-label" %>
+              <%= form.text_field :name, required: true, class: "form-input" %>
+            </div>
+            <div>
+              <%= form.label :color, "Hex color (#RRGGBB)", class: "form-label" %>
+              <%= form.text_field :color, value: "#6b7280", required: true, class: "form-input" %>
+            </div>
+            <%= form.submit "Create label", class: "btn-secondary" %>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+  </div>
+</section>

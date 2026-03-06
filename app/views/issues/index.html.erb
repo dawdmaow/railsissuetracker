@@ -1,43 +1,59 @@
 <% content_for :title, "#{@project.name} Issues" %>
 
-<h1><%= @project.name %> Issues</h1>
+<section class="space-y-5">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-slate-900"><%= @project.name %> Issues</h1>
+      <p class="mt-1 text-sm text-slate-600">Track progress and keep work visible across the project.</p>
+    </div>
+    <div class="flex gap-2">
+      <%= link_to "Project", project_path(@project), class: "btn-secondary" %>
+      <%= link_to "New issue", new_project_issue_path(@project), class: "btn-primary" %>
+    </div>
+  </div>
 
-<p>
-  <%= link_to "Project", project_path(@project) %> |
-  <%= link_to "New issue", new_project_issue_path(@project) %>
-</p>
+  <%= form_with url: project_issues_path(@project), method: :get, local: true, class: "surface-card flex flex-col gap-3 sm:flex-row sm:items-end" do |form| %>
+    <div class="min-w-52 grow">
+      <%= form.label :status, "Filter by status", class: "form-label" %>
+      <%= form.select :status, [["All", ""]] + Issue.statuses.keys.map { |value| [value.humanize, value] }, { selected: @status_filter }, class: "form-input" %>
+    </div>
+    <div>
+      <%= form.submit "Apply", class: "btn-secondary" %>
+    </div>
+  <% end %>
 
-<%= form_with url: project_issues_path(@project), method: :get, local: true do |form| %>
-  <%= form.label :status, "Filter by status" %>
-  <%= form.select :status, [["All", ""]] + Issue.statuses.keys.map { |value| [value.humanize, value] }, selected: @status_filter %>
-  <%= form.submit "Apply" %>
-<% end %>
-
-<% if @issues.any? %>
-  <table>
-    <thead>
-      <tr>
-        <th>Title</th>
-        <th>Status</th>
-        <th>Priority</th>
-        <th>Assignee</th>
-        <th>Due date</th>
-        <th>Labels</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @issues.each do |issue| %>
-        <tr>
-          <td><%= link_to issue.title, project_issue_path(@project, issue) %></td>
-          <td><%= issue.status.humanize %></td>
-          <td><%= issue.priority.humanize %></td>
-          <td><%= issue.assignee&.username || "-" %></td>
-          <td><%= issue.due_date&.to_fs(:long) || "-" %></td>
-          <td><%= issue.labels.map(&:name).join(", ").presence || "-" %></td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p>No issues yet.</p>
-<% end %>
+  <% if @issues.any? %>
+    <div class="surface-card overflow-x-auto p-0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Assignee</th>
+            <th>Due date</th>
+            <th>Labels</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @issues.each do |issue| %>
+            <tr>
+              <td>
+                <%= link_to issue.title, project_issue_path(@project, issue), class: "font-medium text-slate-900" %>
+              </td>
+              <td><%= issue.status.humanize %></td>
+              <td><%= issue.priority.humanize %></td>
+              <td><%= issue.assignee&.username || "-" %></td>
+              <td><%= issue.due_date&.to_fs(:long) || "-" %></td>
+              <td><%= issue.labels.map(&:name).join(", ").presence || "-" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="surface-card">
+      <p class="text-sm text-slate-600">No issues yet.</p>
+    </div>
+  <% end %>
+</section>

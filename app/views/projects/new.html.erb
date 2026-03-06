@@ -1,28 +1,35 @@
 <% content_for :title, "New project" %>
 
-<h1>Create project</h1>
+<section class="mx-auto w-full max-w-2xl space-y-4">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Create project</h1>
+    <p class="mt-1 text-sm text-slate-600">Start a new workspace and invite collaborators later.</p>
+  </div>
 
-<%= form_with model: @project do |form| %>
-  <% if @project.errors.any? %>
-    <section>
-      <h2><%= pluralize(@project.errors.count, "error") %> prevented project creation:</h2>
-      <ul>
-        <% @project.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </section>
+  <%= form_with model: @project, class: "surface-card space-y-4" do |form| %>
+    <% if @project.errors.any? %>
+      <section class="error-box">
+        <h2 class="font-semibold"><%= pluralize(@project.errors.count, "error") %> prevented project creation:</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <% @project.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <div>
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, required: true, class: "form-input" %>
+    </div>
+
+    <div>
+      <%= form.label :description, class: "form-label" %>
+      <%= form.text_area :description, rows: 4, class: "form-input" %>
+    </div>
+
+    <div class="pt-2">
+      <%= form.submit "Create project", class: "btn-primary" %>
+    </div>
   <% end %>
-
-  <p>
-    <%= form.label :name %><br>
-    <%= form.text_field :name, required: true %>
-  </p>
-
-  <p>
-    <%= form.label :description %><br>
-    <%= form.text_area :description, rows: 4 %>
-  </p>
-
-  <p><%= form.submit "Create project" %></p>
-<% end %>
+</section>

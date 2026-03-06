@@ -1,43 +1,50 @@
 <% content_for :title, "Sign up" %>
 
-<h1>Create account</h1>
+<section class="mx-auto w-full max-w-xl space-y-4">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Create account</h1>
+    <p class="mt-1 text-sm text-slate-600">Set up your profile to start collaborating.</p>
+  </div>
 
-<%= form_with model: @user, url: users_path do |form| %>
-  <% if @user.errors.any? %>
-    <section>
-      <h2><%= pluralize(@user.errors.count, "error") %> prevented signup:</h2>
-      <ul>
-        <% @user.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </section>
+  <%= form_with model: @user, url: users_path, class: "surface-card space-y-4" do |form| %>
+    <% if @user.errors.any? %>
+      <section class="error-box">
+        <h2 class="font-semibold"><%= pluralize(@user.errors.count, "error") %> prevented signup:</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <div>
+      <%= form.label :username, class: "form-label" %>
+      <%= form.text_field :username, required: true, class: "form-input" %>
+    </div>
+
+    <div>
+      <%= form.label :full_name, class: "form-label" %>
+      <%= form.text_field :full_name, required: true, class: "form-input" %>
+    </div>
+
+    <div>
+      <%= form.label :email, class: "form-label" %>
+      <%= form.email_field :email, required: true, class: "form-input" %>
+    </div>
+
+    <div>
+      <%= form.label :password, class: "form-label" %>
+      <%= form.password_field :password, required: true, class: "form-input" %>
+    </div>
+
+    <div>
+      <%= form.label :password_confirmation, class: "form-label" %>
+      <%= form.password_field :password_confirmation, required: true, class: "form-input" %>
+    </div>
+
+    <div class="pt-2">
+      <%= form.submit "Create account", class: "btn-primary w-full" %>
+    </div>
   <% end %>
-
-  <p>
-    <%= form.label :username %><br>
-    <%= form.text_field :username, required: true %>
-  </p>
-
-  <p>
-    <%= form.label :full_name %><br>
-    <%= form.text_field :full_name, required: true %>
-  </p>
-
-  <p>
-    <%= form.label :email %><br>
-    <%= form.email_field :email, required: true %>
-  </p>
-
-  <p>
-    <%= form.label :password %><br>
-    <%= form.password_field :password, required: true %>
-  </p>
-
-  <p>
-    <%= form.label :password_confirmation %><br>
-    <%= form.password_field :password_confirmation, required: true %>
-  </p>
-
-  <p><%= form.submit "Create account" %></p>
-<% end %>
+</section>

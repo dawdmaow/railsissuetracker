@@ -1,17 +1,24 @@
 <% content_for :title, "Login" %>
 
-<h1>Log in</h1>
+<section class="mx-auto w-full max-w-md space-y-4">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Log in</h1>
+    <p class="mt-1 text-sm text-slate-600">Access your projects and issues.</p>
+  </div>
 
-<%= form_with url: sessions_path do |form| %>
-  <p>
-    <%= form.label :username %><br>
-    <%= form.text_field :username, required: true %>
-  </p>
+  <%= form_with url: sessions_path, class: "surface-card space-y-4" do |form| %>
+    <div>
+      <%= form.label :username, class: "form-label" %>
+      <%= form.text_field :username, required: true, class: "form-input" %>
+    </div>
 
-  <p>
-    <%= form.label :password %><br>
-    <%= form.password_field :password, required: true %>
-  </p>
+    <div>
+      <%= form.label :password, class: "form-label" %>
+      <%= form.password_field :password, required: true, class: "form-input" %>
+    </div>
 
-  <p><%= form.submit "Log in" %></p>
-<% end %>
+    <div class="pt-2">
+      <%= form.submit "Log in", class: "btn-primary w-full" %>
+    </div>
+  <% end %>
+</section>
