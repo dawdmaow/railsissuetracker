@@ -1,24 +1,28 @@
-# README
+## Rails Issue Tracker
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Simple issue tracking.
 
-Things you may want to cover:
+### Requirements
 
-* Ruby version
+- **Ruby**: see `.ruby-version`
+- **Bundler**: `gem install bundler`
+- **Database**: SQLite (default Rails config in `config/database.yml`)
 
-* System dependencies
+### Setup
 
-* Configuration
+```bash
+bundle install
+bin/rails db:setup
+```
 
-* Database creation
+### Running
 
-* Database initialization
+```bash
+bin/rails server
+```
 
-* How to run the test suite
+### Tests
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```bash
+bin/rails test
+```
