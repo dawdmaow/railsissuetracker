@@ -33,6 +33,6 @@ class LabelsController < ApplicationController
   end
 
   def label_params
-    params.expect(label: %i[name color])
+    params.expect(label: %i[name])
   end
 end

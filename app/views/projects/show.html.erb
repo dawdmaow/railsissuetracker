@@ -57,7 +57,6 @@
           <li class="flex items-center justify-between gap-3 rounded-md border border-slate-200 px-3 py-2">
             <p class="text-sm text-slate-700">
               <span class="font-medium text-slate-900"><%= label.name %></span>
-              <span class="text-slate-500">(<%= label.color %>)</span>
             </p>
             <% if @can_manage_project %>
               <%= button_to "Delete", project_label_path(@project, label), method: :delete, class: "btn-danger", form: { class: "inline-block" } %>
@@ -73,10 +72,6 @@
             <div>
               <%= form.label :name, class: "form-label" %>
               <%= form.text_field :name, required: true, class: "form-input" %>
-            </div>
-            <div>
-              <%= form.label :color, "Hex color (#RRGGBB)", class: "form-label" %>
-              <%= form.text_field :color, value: "#6b7280", required: true, class: "form-input" %>
             </div>
             <%= form.submit "Create label", class: "btn-secondary" %>
           <% end %>
