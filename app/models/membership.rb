@@ -8,5 +8,8 @@ class Membership < ApplicationRecord
   }
 
   validates :role, presence: true
-  validates :user_id, uniqueness: { scope: :project_id }
+  validates :user_id, uniqueness: {
+    scope: :project_id,
+    message: "is already a member of this project"
+  }
 end
