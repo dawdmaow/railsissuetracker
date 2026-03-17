@@ -13,7 +13,7 @@
   </div>
 
   <%= form_with url: project_issues_path(@project), method: :get, local: true, class: "surface-card flex flex-col gap-3 sm:flex-row sm:items-end" do |form| %>
-    <div class="min-w-52 grow">
+    <div class="sm:w-56">
       <%= form.label :status, "Filter by status", class: "form-label" %>
       <%= form.select :status, [["All", ""]] + Issue.statuses.keys.map { |value| [value.humanize, value] }, { selected: @status_filter }, class: "form-input" %>
     </div>
